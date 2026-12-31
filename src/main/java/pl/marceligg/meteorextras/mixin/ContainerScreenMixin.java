@@ -1,7 +1,6 @@
 package pl.marceligg.meteorextras.mixin;
 
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -15,18 +14,10 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.gui.screens.inventory.ContainerScreen;
 import net.minecraft.network.chat.Component;
 
 @Mixin(AbstractContainerScreen.class)
 public abstract class ContainerScreenMixin extends Screen {
-  @Shadow
-  protected int leftPos;
-  @Shadow
-  protected int topPos;
-  @Shadow
-  protected int imageWidth;
-
   @Unique
   private EditBox me$input;
 
@@ -46,13 +37,13 @@ public abstract class ContainerScreenMixin extends Screen {
 
   @Inject(method = "init", at = @At("TAIL"))
   private void me$addButton(CallbackInfo ci) {
-    if (!((Object) this instanceof ContainerScreen))
-      return;
+    int inputWidth = 150, sendWidth = 34, totalWidth = (inputWidth + sendWidth);
+    int x = (this.width - totalWidth) / 2;
 
     me$input = new EditBox(
         this.font,
-        leftPos + imageWidth + 4, topPos, // position (x, y)
-        160, 16, // size (w, h)
+        x, 4,
+        inputWidth, 16,
         Component.literal("Chat"));
 
     me$input.setMaxLength(256);
@@ -65,8 +56,8 @@ public abstract class ContainerScreenMixin extends Screen {
         Button.builder(Component.literal("Send"), b -> {
           me$send();
         }).bounds(
-            leftPos + imageWidth + 4, topPos + 20, // position (x, y)
-            34, 16 // size (w, h)
+            x + inputWidth, 4,
+            sendWidth, 16
         ).build());
   }
 
