@@ -30,8 +30,6 @@ public class Search extends Command {
   @Override
   @SuppressWarnings("unchecked")
   public void build(LiteralArgumentBuilder<SuggestionContext> builder) {
-    System.out.println("AAAAAAAAAAAA");
-
     for (String alias : new String[] { "add", "a", "+" }) {
       builder.then(literal(alias).then(
           argument("target", BlockStateArgument.block())

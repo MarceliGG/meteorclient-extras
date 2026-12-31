@@ -64,7 +64,7 @@ public abstract class ContainerScreenMixin extends Screen {
   @Inject(method = "keyPressed", at = @At("HEAD"), cancellable = true)
   private void me$keyPressed(net.minecraft.client.input.KeyEvent event, CallbackInfoReturnable<Boolean> cir) {
     if (me$input != null && me$input.isFocused()) {
-      if (event.key() == InputConstants.KEYCODE_RETURN)
+      if (event.isConfirmation())
         me$send();
       if (event.isEscape())
         return;
